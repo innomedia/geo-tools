@@ -1,0 +1,33 @@
+---
+Name: robots-txt-config
+---
+SilverStripe\Control\Director:
+  rules:
+    'robots.txt': 'Innomedia\RobotsTxt\Controllers\RobotsTxtController'
+    'llms.txt': 'Innomedia\RobotsTxt\Controllers\LlmsTxtController'
+
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - 'Innomedia\RobotsTxt\Extensions\RobotsTxtSiteConfigExtension'
+    - 'TractorCow\Fluent\Extension\FluentExtension'
+  translate:
+    - LlmsSiteDescription
+    - LlmsPageSummaries
+    - LlmsContactInfo
+
+Innomedia\RobotsTxt\Models\LlmsChapter:
+  extensions:
+    - 'TractorCow\Fluent\Extension\FluentExtension'
+  translate:
+    - Title
+
+Innomedia\RobotsTxt\Builders\RobotsTxtBuilder:
+  disallow_sources:
+    - 'Innomedia\RobotsTxt\Providers\ShowInSearchDisallowProvider'
+    - 'Innomedia\RobotsTxt\Providers\WillrSitemapDisallowProvider'
+  sitemap_resolver: 'Innomedia\RobotsTxt\Providers\WillrSitemapResolver'
+  default_disallowed_paths:
+    - '/cms/'
+    - '/resources/'
+    - '/assets/error-*.html'
+    - '/assets/_combinedfiles/'

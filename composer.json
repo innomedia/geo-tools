@@ -1,0 +1,22 @@
+{
+    "name": "innomedia/silverstripe-robots-txt",
+    "description": "A modern, dynamic robots.txt module for SilverStripe",
+    "type": "silverstripe-vendormodule",
+    "keywords": ["silverstripe", "robots.txt", "seo"],
+    "license": "BSD-3-Clause",
+    "require": {
+        "silverstripe/framework": "^5 | ^4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5",
+        "wilr/silverstripe-googlesitemaps": "^2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Innomedia\\RobotsTxt\\": "src/"
+        }
+    },
+    "extra": {
+        "installer-name": "robots-txt"
+    }
+}
